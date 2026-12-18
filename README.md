@@ -1,4 +1,4 @@
-# Efficient-Explainable-AI-Diagnosis# Efficient and Explainable AI Diagnosis Using Federated Learning
+# Efficient and Explainable AI Diagnosis Using Federated Learning
 
 ## Project Overview
 This project aims to develop a privacy-preserving
