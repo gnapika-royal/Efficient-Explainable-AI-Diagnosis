@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a0a0b">
+
+    <title>ChestScan AI — Pneumonia Research</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+
+            <a class="brand" href="/">
+                <span class="brand-mark">+</span>
+                <span class="brand-name">
+                    ChestScan<span class="brand-light"> AI</span>
+                    <span class="brand-caption">PNEUMONIA RESEARCH</span>
+                </span>
+            </a>
+
+            <span class="header-tag">
+                <span class="status-dot"></span>
+                Academic research demo
+            </span>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="intro">
+
+            <div class="intro-main">
+
+                <p class="eyebrow">
+                    FEDERATED LEARNING / EXPLAINABLE AI
+                </p>
+
+                <h1>
+                    Explore chest X-rays<br>
+                    <span>with explainable AI.</span>
+                </h1>
+
+                <p class="intro-copy">
+                    Investigate how a MobileNetV2 model classifies chest X-rays
+                    and visualize the image regions influencing its predictions
+                    with Grad-CAM.
+                </p>
+
+            </div>
+
+            <aside class="performance-card">
+
+                <div class="performance-header">
+                    <h2>Model performance</h2>
+                    <span class="metric-context">Test accuracy</span>
+                </div>
+
+                <div class="metric-highlight">
+                    <strong>87.34<span>%</span></strong>
+                    <span class="metric-gain">+4.01 pp</span>
+                </div>
+
+                <div class="comparison">
+
+                    <div class="comparison-label">
+                        <span>Federated Learning</span>
+                        <strong>87.34%</strong>
+                    </div>
+
+                    <div class="comparison-track">
+                        <span class="comparison-fill federated-fill"></span>
+                    </div>
+
+                    <div class="comparison-label">
+                        <span>Centralized CNN</span>
+                        <strong>83.33%</strong>
+                    </div>
+
+                    <div class="comparison-track">
+                        <span class="comparison-fill cnn-fill"></span>
+                    </div>
+
+                </div>
+
+                <p class="metric-footnote">
+                    Exploratory results from three simulated clients;
+                    not clinical validation.
+                </p>
+
+            </aside>
+
+        </section>
+
+        <section class="workspace" aria-label="X-ray analysis">
+
+            <div class="upload-panel panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h2>Select an X-ray</h2>
+                        <p class="panel-description">
+                            Choose a research dataset image to get started.
+                        </p>
+                    </div>
+
+                    <span class="file-hint">
+                        JPEG, PNG, WebP<br>up to 10 MB
+                    </span>
+
+                </div>
+
+                <label class="drop-area" id="drop-area" for="image-input">
+
+                    <img id="image-preview"
+                         alt="Selected chest X-ray preview" hidden>
+
+                    <span class="upload-icon">↑</span>
+
+                    <span class="drop-title" id="drop-title">
+                        Choose a chest X-ray
+                    </span>
+
+                    <span class="drop-subtitle" id="drop-subtitle">
+                        or drag and drop an image here
+                    </span>
+
+                </label>
+
+                <input id="image-input" type="file"
+                       accept="image/jpeg,image/png,image/webp">
+
+                <p class="privacy-note">
+                    <span>●</span>
+                    Use research samples only.
+                    Do not upload personal medical images.
+                </p>
+
+                <div class="actions">
+
+                    <button class="button button-secondary"
+                            id="remove-button" type="button" hidden>
+                        Remove image
+                    </button>
+
+                    <button class="button button-primary"
+                            id="analyze-button" type="button" disabled>
+                        Analyze image →
+                    </button>
+
+                </div>
+
+            </div>
+
+            <section class="result-panel panel"
+                     aria-labelledby="result-heading"
+                     aria-live="polite">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h2 id="result-heading">Analysis result</h2>
+                        <p class="panel-description">
+                            Research prediction and visual explanation.
+                        </p>
+                    </div>
+
+                    <span class="result-indicator"></span>
+
+                </div>
+
+                <div id="result-content" class="result-content">
+
+                    <div class="empty-state">
+
+                        <span class="result-placeholder">✳</span>
+
+                        <p>Your result will appear here</p>
+
+                        <span>Select a sample image to begin.</span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <section class="notice" role="note">
+
+            <span class="notice-icon">i</span>
+
+            <div>
+
+                <h2>
+                    For academic research only — not a medical diagnosis
+                </h2>
+
+                <p>
+                    This demonstration uses simulated federated learning.
+                    AI predictions can be wrong. Grad-CAM highlights model
+                    influence, not confirmed disease locations.
+                    This model is not clinically validated and must not
+                    guide diagnosis or treatment.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <div class="footer-inner">
+
+            <span>ChestScan AI · Pneumonia Research</span>
+
+            <span id="model-status">
+                Checking model integration…
+            </span>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

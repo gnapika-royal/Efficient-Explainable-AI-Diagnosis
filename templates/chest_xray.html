@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Explainable AI</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #ccd2da;
+        }
+
+        h1 {
+            color: #123b5d;
+        }
+
+        img {
+            max-width: 100%;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Efficient and Explainable AI Diagnosis</h1>
+    <p>Using Federated Learning</p>
+
+    <div class="card">
+        <h2>Chest X-Ray Research Demo</h2>
+
+        <label for="image">Select a sample dataset image</label>
+        <br><br>
+
+        <input type="file" id="image"
+               accept="image/png,image/jpeg">
+
+        <img id="preview" alt="Image preview" hidden>
+
+        <p>For academic demonstration only.</p>
+    </div>
+
+    <script>
+        document.getElementById("image").onchange = function() {
+            const file = this.files[0];
+
+            if (file) {
+                const preview = document.getElementById("preview");
+                preview.src = URL.createObjectURL(file);
+                preview.hidden = false;
+            }
+        };
+    </script>
+
+</body>
+</html>
